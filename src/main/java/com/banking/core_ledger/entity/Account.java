@@ -29,4 +29,9 @@ public class Account {
 
     @Column(nullable = false)
     private String accountType;
+
+    // The Optimistic Lock tracker
+    @Version
+    private Integer version;
+
 }

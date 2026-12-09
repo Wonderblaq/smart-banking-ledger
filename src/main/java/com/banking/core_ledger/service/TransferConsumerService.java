@@ -19,11 +19,12 @@ public class TransferConsumerService {
     @KafkaListener(topics = "transfer-requests",
             groupId = "core-ledger-group", concurrency = "3")
     public void consumeTransferEvent(String message) throws JsonProcessingException {
-        // convert from JSON to java/spring object
-        TransferRequest request = objectMapper.
-                readValue(
-                        message, TransferRequest.class);
+
         try {
+            // convert from JSON to java/spring object
+            TransferRequest request = objectMapper.
+                    readValue(
+                            message, TransferRequest.class);
             ledgerService.
                     processTransfer(
                             request);
